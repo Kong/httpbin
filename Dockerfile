@@ -1,4 +1,4 @@
-FROM ubuntu:jammy
+FROM ubuntu:jammy@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb
 
 LABEL name="httpbin"
 LABEL description="A simple HTTP service."
@@ -22,7 +22,7 @@ RUN adduser \
 RUN chown httpbin /httpbin
 RUN chmod u+rwx /httpbin
 
-RUN apt-get update -y && apt-get install python3-pip libssl-dev libffi-dev git libcap2-bin ca-certificates -y \
+RUN apt-get update -y && apt-get upgrade -y && apt-get install python3-pip libssl-dev libffi-dev git libcap2-bin ca-certificates -y \
     && apt-get install --only-upgrade ca-certificates -y
 
 ADD . .
